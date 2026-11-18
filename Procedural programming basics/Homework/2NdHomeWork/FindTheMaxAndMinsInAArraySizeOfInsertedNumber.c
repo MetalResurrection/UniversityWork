@@ -71,9 +71,6 @@ void assigningValuesToTheArray(Array *array) {
 
         }
     }
-
-
-
 }
 int checkIfTheNumberIsAInteger(Array *array) {
 
