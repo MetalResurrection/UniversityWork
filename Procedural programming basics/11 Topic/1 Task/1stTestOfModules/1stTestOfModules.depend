@@ -1,0 +1,15 @@
+# depslib dependency file v1.0
+1795459048 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\11 topic\1 task\1sttestofmodules\file.c
+	"file.h"
+	<stdio.h>
+	<stdlib.h>
+
+1795458891 c:\users\osvas\documents\github\universitywork\procedural programming basics\11 topic\1 task\1sttestofmodules\file.h
+	<stddef.h>
+
+1795459074 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\11 topic\1 task\1sttestofmodules\main.c
+	"file.h"
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+
