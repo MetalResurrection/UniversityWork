@@ -35,30 +35,30 @@ main proc
     mov ax, es:[0006h]
     mov oldInt1Seg, ax
 
-    cli
-    mov word ptr es:[0004h], offset stepHandler
+    cli ;Clear Interrupt Flag
+    mov word ptr es:[0004h], offset stepHandler ;Where INT 1 causes the cpu to jump to
     mov word ptr es:[0006h], cs
-    sti
+    sti ;Set Interrupt Flag
 
-    pushf
+    pushf   ;Pushes flags
     pop ax
-    or ax, 0100h
+    or ax, 0100h ;Sets TF to 1
     push ax
-    popf
+    popf   ;Gets flags back
 
     mov ah, 5
-    nop
+    nop ;Trigger before
     neg ah
     nop
 
-    pushf
-    pop ax
-    and ax, 0FEFFh
+    pushf  
+    pop ax 
+    and ax, 0FEFFh ;Sets TF to 0
     push ax
     popf
 
-    xor ax, ax
-    mov es, ax
+    xor ax, ax 
+    mov es, ax ; Restore vector
     cli
     mov ax, oldInt1Off
     mov es:[0004h], ax
@@ -92,16 +92,15 @@ stepHandler proc
     jmp doneStep
 
 checkNeg8:
-    mov bh, es:[bx+1]
+    mov bh, es:[bx+1] ; Reads ModR/M Byte after 0F6h
     mov dl, bh
-    and dl, 38h
-    cmp dl, 18h
+    and dl, 38h  ;Save the 3 bits where NEG is saved
+    cmp dl, 18h  ;Check if its equal to NEG
     jne doneStep
 
-    ; FIX: Save both instruction bytes (AL = opcode, BH = ModR/M) before
-    ; calling printHeaderAndAddr so the printed hex bytes match the checked NEG.
-    push ax
-    push bx
+    
+    push ax ;save AL 
+    push bx ;Save ModR/M
 
     call printHeaderAndAddr
 
@@ -143,8 +142,7 @@ checkNeg16:
     cmp dl, 18h
     jne doneStep
 
-    ; FIX: Save both instruction bytes (AL = opcode, BH = ModR/M) before
-    ; calling printHeaderAndAddr so the printed hex bytes match the checked NEG.
+
     push ax
     push bx
 
@@ -213,9 +211,9 @@ printHeaderAndAddr endp
 printHexWord proc
     push ax
     mov al, ah
-    call printHexByte
+    call printHexByte ;High byte
     pop ax
-    call printHexByte
+    call printHexByte ;Low byte
     ret
 printHexWord endp
 
@@ -225,10 +223,10 @@ printHexByte proc
     push dx
 
     mov bl, al
-    shr al, 4
+    shr al, 4 ;Shift right 4
     call printHexNibble
 
-    mov al, bl
+    mov al, bl ;Puts original value but doesnt shift right 4
     and al, 0Fh
     call printHexNibble
 
@@ -242,11 +240,11 @@ printHexNibble proc
     push bx
     push dx
 
-    and al, 0Fh
+    and al, 0Fh ;Keeps only last 4 bits
     xor bh, bh
     lea bx, hexChars
     add bl, al
-    adc bh, 0
+    adc bh, 0 ;Add with carry
     mov dl, [bx]
     mov ah, 02h
     int 21h
