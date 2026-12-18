@@ -9,6 +9,8 @@ int main(void)
     int b = 20;
     int c = 15;
 
+    printf("Number of elements: %zu\n", ListCount(myList));
+
     ListInsert(myList, 0, &a);
     ListInsert(myList, 1, &b);
     ListInsert(myList, 1, &c);
@@ -18,9 +20,11 @@ int main(void)
     while (current != NULL) {
         printf("%d ", *(int *)current->data);
         current = current->next;
-    }
 
+    }
     printf("\n");
+
+    printf("Number of elements: %zu\n", ListCount(myList));
 
     int result = 0;
 
@@ -31,7 +35,7 @@ int main(void)
         printf("Could not retrieve value.\n");
     }
 
-    ListDelete(myList, 1);
+    ListDelete(myList, 0);
 
     printf("After deleting position 1: ");
 
@@ -43,6 +47,38 @@ int main(void)
     }
 
     printf("\n");
+
+    printf("Number of elements: %zu\n", ListCount(myList));
+
+    ListDelete(myList, 1);
+
+printf("After deleting position 0: ");
+
+current = myList->head;
+
+while (current != NULL) {
+    printf("%d ", *(int *)current->data);
+    current = current->next;
+}
+
+printf("\n");
+
+    printf("\n");
+
+    ListDelete(myList, 0);
+
+printf("After deleting position 0: ");
+
+current = myList->head;
+
+while (current != NULL) {
+    printf("%d ", *(int *)current->data);
+    current = current->next;
+}
+
+printf("\n");
+
+printf("Number of elements: %zu\n", ListCount(myList));
 
 
 }

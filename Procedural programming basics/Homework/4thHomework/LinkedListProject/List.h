@@ -21,4 +21,6 @@ int ListInsert(List *list, size_t position, const void *value);
 int ListGet(List *list, size_t position, void *output);
 
 int ListDelete(List *list, size_t position);
+
+size_t ListCount(const List *list);
 #endif // FILE_H_INCLUDED

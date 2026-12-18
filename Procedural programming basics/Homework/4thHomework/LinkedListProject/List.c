@@ -123,6 +123,14 @@ int ListDelete(List *list, size_t position) {
     list->size--;
 
     return 1;
-
-
 }
+
+size_t ListCount(const List *list) {
+
+    if (list == NULL) {
+        return 0;
+    }
+
+    return list->size;
+}
+
