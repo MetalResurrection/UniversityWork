@@ -1,8 +1,31 @@
 #include <stdio.h>
-#include <stdlib.h>
+#include "List.h"
 
-int main()
+int main(void)
 {
-    printf("Hello world!\n");
-    return 0;
+    List *myList = ListCreate(sizeof(int));
+
+    int a = 10;
+    int b = 20;
+    int c = 15;
+
+    ListInsert(myList, 0, &a);
+    ListInsert(myList, 1, &b);
+    ListInsert(myList, 1, &c);
+
+    Node *current = myList->head;
+
+    while (current != NULL) {
+        printf("%d ", *(int *)current->data);
+        current = current->next;
+    }
+
+    int result = 0;
+
+    if (ListGet(myList, 1, &result)) {
+        printf("Retrieved value: %d\n", result);
+    }
+    else {
+        printf("Could not retrieve value.\n");
+    }
 }

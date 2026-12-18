@@ -63,7 +63,25 @@ int ListInsert(List *list, size_t position, const void *value) {
     list->size++;
 
     return 1;
+}
 
+int ListGet(List *list, size_t position, void *output) {
 
+   if (list == NULL || output == NULL) {
+    return 0;
+   }
 
+   if (position >= list->size) {
+    return 0;
+   }
+
+   Node *current= list->head;
+
+   for (size_t i = 0; i < position; i++) {
+    current = current->next;
+   }
+
+   memcpy(output, current->data, list->dataSize);
+
+   return 1;
 }
