@@ -134,3 +134,24 @@ size_t ListCount(const List *list) {
     return list->size;
 }
 
+void ListDestroy(List *list) {
+
+    if (list == NULL) {
+        return;
+    }
+
+    Node *current = list->head;
+
+    while (current != NULL) {
+
+        Node *next = current->next;
+
+        free(current->data);
+        free(current);
+
+        current = next;
+    }
+
+    free(list);
+}
+

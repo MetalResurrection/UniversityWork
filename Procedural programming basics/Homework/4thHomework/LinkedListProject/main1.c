@@ -80,5 +80,8 @@ printf("\n");
 
 printf("Number of elements: %zu\n", ListCount(myList));
 
+ListDestroy(myList);
+printf("List destroyed successfully.\n");
+
 
 }
