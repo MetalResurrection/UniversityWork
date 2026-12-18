@@ -19,4 +19,6 @@ List *ListCreate(size_t dataSize);
 int ListInsert(List *list, size_t position, const void *value);
 
 int ListGet(List *list, size_t position, void *output);
+
+int ListDelete(List *list, size_t position);
 #endif // FILE_H_INCLUDED

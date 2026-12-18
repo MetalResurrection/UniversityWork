@@ -20,6 +20,8 @@ int main(void)
         current = current->next;
     }
 
+    printf("\n");
+
     int result = 0;
 
     if (ListGet(myList, 1, &result)) {
@@ -28,4 +30,19 @@ int main(void)
     else {
         printf("Could not retrieve value.\n");
     }
+
+    ListDelete(myList, 1);
+
+    printf("After deleting position 1: ");
+
+    current = myList->head;
+
+       while (current != NULL) {
+        printf("%d ", *(int *)current->data);
+        current = current->next;
+    }
+
+    printf("\n");
+
+
 }

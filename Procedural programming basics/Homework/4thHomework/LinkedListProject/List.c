@@ -85,3 +85,44 @@ int ListGet(List *list, size_t position, void *output) {
 
    return 1;
 }
+
+int ListDelete(List *list, size_t position) {
+
+    if (list == NULL) {
+        return 0;
+    }
+
+    if (position >= list->size) {
+        return 0;
+    }
+
+    if(position == 0) {
+
+    Node *nodeToDelete = list->head;
+    list->head = nodeToDelete->next;
+
+    free(nodeToDelete->data);
+    free(nodeToDelete);
+    }
+
+    else {
+    Node *current = list->head;
+
+    for (size_t i = 0; i < position - 1; i++) {
+            current = current->next;
+    }
+
+    Node *nodeToDelete = current->next;
+
+    current->next = nodeToDelete->next;
+
+    free(nodeToDelete->data);
+    free(nodeToDelete);
+    }
+
+    list->size--;
+
+    return 1;
+
+
+}
