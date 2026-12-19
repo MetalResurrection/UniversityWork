@@ -2,7 +2,7 @@
 #include <string.h>
 #include "List.h"
 
-List *ListCreate(size_t dataSize) {
+    List *ListCreate(size_t dataSize) {
 
     if (dataSize == 0) {
         return NULL;
@@ -21,31 +21,31 @@ List *ListCreate(size_t dataSize) {
     return list;
 }
 
-int ListInsert(List *list, size_t position, const void *value) {
-  if (list == NULL || value == NULL) {
+    int ListInsert(List *list, size_t position, const void *value) {
+    if (list == NULL || value == NULL) {
     return 0;
-  }
+    }
 
-  if (position > list->size) {
+    if (position > list->size) {
     return 0;
-  }
+    }
 
-   Node *newNode = malloc(sizeof(Node));
+    Node *newNode = malloc(sizeof(Node));
 
    if (newNode == NULL) {
     return 0;
    }
 
-   newNode->data = malloc(list->dataSize);
+    newNode->data = malloc(list->dataSize);
 
-   if (newNode->data == NULL) {
+    if (newNode->data == NULL) {
     free(newNode);
     return 0;
    }
 
-   memcpy(newNode->data, value, list->dataSize);
+    memcpy(newNode->data, value, list->dataSize);
 
-   if (position == 0) {
+    if (position == 0) {
     newNode->next = list->head;
     list->head = newNode;
 }
@@ -65,28 +65,28 @@ int ListInsert(List *list, size_t position, const void *value) {
     return 1;
 }
 
-int ListGet(List *list, size_t position, void *output) {
+    int ListGet(const List *list, size_t position, void *output) {
 
-   if (list == NULL || output == NULL) {
+    if (list == NULL || output == NULL) {
     return 0;
-   }
+    }
 
-   if (position >= list->size) {
+    if (position >= list->size) {
     return 0;
-   }
+    }
 
-   Node *current= list->head;
+    Node *current= list->head;
 
-   for (size_t i = 0; i < position; i++) {
+    for (size_t i = 0; i < position; i++) {
     current = current->next;
-   }
+    }
 
-   memcpy(output, current->data, list->dataSize);
+    memcpy(output, current->data, list->dataSize);
 
-   return 1;
+    return 1;
 }
 
-int ListDelete(List *list, size_t position) {
+    int ListDelete(List *list, size_t position) {
 
     if (list == NULL) {
         return 0;
@@ -125,7 +125,7 @@ int ListDelete(List *list, size_t position) {
     return 1;
 }
 
-size_t ListCount(const List *list) {
+    size_t ListCount(const List *list) {
 
     if (list == NULL) {
         return 0;
@@ -134,7 +134,7 @@ size_t ListCount(const List *list) {
     return list->size;
 }
 
-void ListDestroy(List *list) {
+    void ListDestroy(List *list) {
 
     if (list == NULL) {
         return;

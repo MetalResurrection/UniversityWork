@@ -1,5 +1,5 @@
-#ifndef FILE_H_INCLUDED
-#define FILE_H_INCLUDED
+#ifndef LIST_H_INCLUDED
+#define LIST_H_INCLUDED
 
 #include <stddef.h>
 
@@ -18,7 +18,7 @@ List *ListCreate(size_t dataSize);
 
 int ListInsert(List *list, size_t position, const void *value);
 
-int ListGet(List *list, size_t position, void *output);
+int ListGet(const List *list, size_t position, void *output);
 
 int ListDelete(List *list, size_t position);
 
