@@ -1,0 +1,13 @@
+# depslib dependency file v1.0
+1797714520 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\list.c
+	<stdlib.h>
+	<string.h>
+	"List.h"
+
+1797714532 c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\list.h
+	<stddef.h>
+
+1797714995 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\main1.c
+	<stdio.h>
+	"List.h"
+

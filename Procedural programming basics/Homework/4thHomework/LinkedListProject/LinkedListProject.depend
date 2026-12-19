@@ -1,19 +1,35 @@
 # depslib dependency file v1.0
-1797636644 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\list.c
+1797714520 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\list.c
 	<stdlib.h>
 	<string.h>
 	"List.h"
 
-1797636648 c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\list.h
+1797714532 c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\list.h
 	<stddef.h>
 
-1797536960 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\main2.c
+1797714612 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\main2.c
+	<stdio.h>
+	<stdlib.h>
+	"List.h"
+	"Student.h"
+	"Operations.h"
 
 1797536847 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\operations1.c
 
-1797536979 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\student.c
+1797714238 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\student.c
+	<stdio.h>
+	"Student.h"
 
 1797636759 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\main1.c
 	<stdio.h>
 	"List.h"
+
+1797714232 c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\student.h
+
+1797708836 c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\operations.h
+	"List.h"
+
+1797714400 source:c:\users\osvas\documents\github\universitywork\procedural programming basics\homework\4thhomework\linkedlistproject\operations.c
+	"Operations.h"
+	"Student.h"
 

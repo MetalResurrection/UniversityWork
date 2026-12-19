@@ -9,6 +9,30 @@ void StudentDisplay(const Student *student) {
     printf("Group: %d\n", student->groupNo);
 }
 
+int ReadPositiveNumber(const char *message) {
+    int number;
+
+    while (1) {
+        printf("%s", message);
+
+        if (scanf("%d", &number) != 1) {
+            printf("Invalid input. Please enter a number.\n");
+
+            int ch;
+
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            continue;
+        }
+
+        if (number <= 0) {
+            printf("Number must be positive.\n");
+            continue;
+        }
+
+        return number;
+    }
+}
+
 void StudentInput(Student *student) {
     printf("Enter first name: ");
     scanf("%49s", student->firstName);
@@ -16,12 +40,9 @@ void StudentInput(Student *student) {
     printf("Enter last name: ");
     scanf("%49s", student->lastName);
 
-    printf("Enter student ID: ");
-    scanf("%d", &student->studentID);
+    student->studentID = ReadPositiveNumber("Enter student ID: ");
 
-    printf("Enter course number: ");
-    scanf("%d", &student->courseNo);
+    student->courseNo = ReadPositiveNumber("Enter course number: ");
 
-    printf("Enter group number: ");
-    scanf("%d", &student->groupNo);
+    student->groupNo = ReadPositiveNumber("Enter group number: ");
 }

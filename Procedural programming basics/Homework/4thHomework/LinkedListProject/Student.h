@@ -10,10 +10,7 @@ typedef struct {
 } Student;
 
 void StudentDisplay(const Student *student);
-
 void StudentInput(Student *student);
-
-
-
+int ReadPositiveNumber(const char *message);
 
 #endif // STUDENT_H_INCLUDED

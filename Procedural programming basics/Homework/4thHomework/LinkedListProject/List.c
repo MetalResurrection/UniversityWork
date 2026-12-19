@@ -1,9 +1,11 @@
+
 #include <stdlib.h>
 #include <string.h>
 #include "List.h"
 
-    List *ListCreate(size_t dataSize) {
-
+/* Creates an empty list */
+List *ListCreate(size_t dataSize)
+{
     if (dataSize == 0) {
         return NULL;
     }
@@ -21,64 +23,67 @@
     return list;
 }
 
-    int ListInsert(List *list, size_t position, const void *value) {
+/* Inserts a copy of a value at the specified position */
+int ListInsert(List *list, size_t position, const void *value)
+{
     if (list == NULL || value == NULL) {
-    return 0;
+        return 0;
     }
 
     if (position > list->size) {
-    return 0;
+        return 0;
     }
 
     Node *newNode = malloc(sizeof(Node));
 
-   if (newNode == NULL) {
-    return 0;
-   }
+    if (newNode == NULL) {
+        return 0;
+    }
 
     newNode->data = malloc(list->dataSize);
 
     if (newNode->data == NULL) {
-    free(newNode);
-    return 0;
-   }
+        free(newNode);
+        return 0;
+    }
 
     memcpy(newNode->data, value, list->dataSize);
 
     if (position == 0) {
-    newNode->next = list->head;
-    list->head = newNode;
-}
+        newNode->next = list->head;
+        list->head = newNode;
+    }
+    else {
+        Node *current = list->head;
 
-   else {
-    Node *current = list->head;
+        for (size_t i = 0; i < position - 1; i++) {
+            current = current->next;
+        }
 
-    for (size_t i = 0; i < position - 1; i++) {
-        current = current->next;
+        newNode->next = current->next;
+        current->next = newNode;
     }
 
-    newNode->next = current->next;
-    current->next = newNode;
-}
     list->size++;
 
     return 1;
 }
 
-    int ListGet(const List *list, size_t position, void *output) {
-
+/* Retrieves the value at the specified position */
+int ListGet(const List *list, size_t position, void *output)
+{
     if (list == NULL || output == NULL) {
-    return 0;
+        return 0;
     }
 
     if (position >= list->size) {
-    return 0;
+        return 0;
     }
 
-    Node *current= list->head;
+    const Node *current = list->head;
 
     for (size_t i = 0; i < position; i++) {
-    current = current->next;
+        current = current->next;
     }
 
     memcpy(output, current->data, list->dataSize);
@@ -86,8 +91,9 @@
     return 1;
 }
 
-    int ListDelete(List *list, size_t position) {
-
+/* Deletes the element at the specified position */
+int ListDelete(List *list, size_t position)
+{
     if (list == NULL) {
         return 0;
     }
@@ -96,28 +102,25 @@
         return 0;
     }
 
-    if(position == 0) {
+    if (position == 0) {
+        Node *nodeToDelete = list->head;
+        list->head = nodeToDelete->next;
 
-    Node *nodeToDelete = list->head;
-    list->head = nodeToDelete->next;
-
-    free(nodeToDelete->data);
-    free(nodeToDelete);
+        free(nodeToDelete->data);
+        free(nodeToDelete);
     }
-
     else {
-    Node *current = list->head;
+        Node *current = list->head;
 
-    for (size_t i = 0; i < position - 1; i++) {
+        for (size_t i = 0; i < position - 1; i++) {
             current = current->next;
-    }
+        }
 
-    Node *nodeToDelete = current->next;
+        Node *nodeToDelete = current->next;
+        current->next = nodeToDelete->next;
 
-    current->next = nodeToDelete->next;
-
-    free(nodeToDelete->data);
-    free(nodeToDelete);
+        free(nodeToDelete->data);
+        free(nodeToDelete);
     }
 
     list->size--;
@@ -125,8 +128,9 @@
     return 1;
 }
 
-    size_t ListCount(const List *list) {
-
+/* Returns the number of elements in the list */
+size_t ListCount(const List *list)
+{
     if (list == NULL) {
         return 0;
     }
@@ -134,8 +138,9 @@
     return list->size;
 }
 
-    void ListDestroy(List *list) {
-
+/* Frees all memory used by the list */
+void ListDestroy(List *list)
+{
     if (list == NULL) {
         return;
     }
@@ -143,7 +148,6 @@
     Node *current = list->head;
 
     while (current != NULL) {
-
         Node *next = current->next;
 
         free(current->data);
@@ -154,4 +158,3 @@
 
     free(list);
 }
-

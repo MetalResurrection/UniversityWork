@@ -25,4 +25,4 @@ int ListDelete(List *list, size_t position);
 size_t ListCount(const List *list);
 
 void ListDestroy(List *list);
-#endif // FILE_H_INCLUDED
+#endif // LIST_H_INCLUDED

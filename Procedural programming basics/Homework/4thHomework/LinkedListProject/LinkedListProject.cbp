@@ -35,10 +35,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="List.h" />
-		<Unit filename="Operations.h" />
-		<Unit filename="Operations1.c">
+		<Unit filename="Operations.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="Operations.h" />
 		<Unit filename="Student.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -48,6 +48,7 @@
 		</Unit>
 		<Unit filename="main2.c">
 			<Option compilerVar="CC" />
+			<Option target="Release" />
 		</Unit>
 		<Extensions />
 	</Project>
